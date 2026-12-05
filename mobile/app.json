@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "STOP THE BULLYING",
+    "slug": "stop-the-bullying",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#F7F5F0"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.example.stopthebullying"
+    },
+    "android": {
+      "package": "org.example.stopthebullying",
+      "permissions": []
+    }
+  }
+}
