@@ -1,0 +1,41 @@
+# Render Blueprint — deploys the Stop the Bullying API + a free Postgres
+# database in one step. In Render: New + -> Blueprint -> connect the Git
+# repo containing this project -> Apply. No credit card is required for the
+# free instances below.
+#
+# Free-tier limits (checked Dec 2026): the web service spins down after
+# 15 minutes idle (first request then takes ~1 minute to wake it) and the
+# workspace gets 750 free instance hours/month. The free Postgres is 1 GB
+# and EXPIRES 30 days after creation (14-day grace period to upgrade before
+# deletion) — fine for testing with Mel, not for permanent data.
+services:
+  - type: web
+    name: stop-the-bullying-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    # init-db.js applies sql/schema.sql (idempotent) before the API starts.
+    startCommand: node src/init-db.js && node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: stop-the-bullying-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 2h
+      # Expo Go / Expo web origins can be added here after the app is built;
+      # the API also accepts requests with no Origin header (native apps).
+      - key: CORS_ORIGINS
+        value: http://localhost:8081,http://localhost:19006
+
+databases:
+  - name: stop-the-bullying-db
+    plan: free
+    databaseName: stop_bullying
+    user: stb_app
