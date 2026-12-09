@@ -5,9 +5,6 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "splash": {
-      "backgroundColor": "#F7F5F0"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "org.example.stopthebullying"
@@ -15,6 +12,21 @@
     "android": {
       "package": "org.example.stopthebullying",
       "permissions": []
+    },
+    "plugins": [
+      "expo-asset",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F7F5F0"
+        }
+      ]
+    ],
+    "owner": "stop-the-bullyings-team",
+    "extra": {
+      "eas": {
+        "projectId": "e45969e9-a27e-42b0-b32d-b0f34af51474"
+      }
     }
   }
 }
